@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Unminted Ledger — token launch radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="mast">
+  <div class="mast-top"><span>TOKEN LAUNCH RADAR</span><span id="asof"></span></div>
+  <h1>The Unminted<br>Ledger</h1>
+  <p class="standfirst" id="standfirst"></p>
+  <section class="ledger" id="ledger" aria-label="Coverage ledger"></section>
+  <p class="integrity" id="integrity"></p>
+</header>
+
+<nav class="controls" aria-label="Board controls">
+  <div class="lanes" id="lanes">
+    <button data-lane="all" class="on">All board</button>
+    <button data-lane="farmable">Farmable</button>
+    <button data-lane="set-aside">Set aside, priced</button>
+    <button data-lane="watchlist">Watchlist</button>
+  </div>
+  <label>Category <select id="cat"></select></label>
+  <label>Sort <select id="sort">
+    <option value="value">Implied value</option>
+    <option value="tvl">TVL</option>
+    <option value="growth">7-day growth</option>
+    <option value="odds">Launch odds</option>
+  </select></label>
+  <label class="search">Search <input id="q" type="search" placeholder="protocol name"></label>
+</nav>
+
+<main class="layout">
+  <section class="board-wrap">
+    <div class="board-head"><h2 id="board-title">Board</h2><span id="board-count"></span></div>
+    <table class="board">
+      <thead><tr>
+        <th>#</th><th>Protocol</th><th>Lane</th><th class="num">TVL</th>
+        <th class="num">7d</th><th class="num">Implied value</th><th class="num">Odds</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <button id="more">Show more rows</button>
+  </section>
+
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<section class="method" id="method"></section>
+<footer>
+  <p>Records no token means the sealed DefiLlama snapshot carries no gecko_id and no symbol for it — a record, not proof.
+  Implied value is this board's claim, not a prediction that a token will launch.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
